@@ -155,15 +155,12 @@ scaling_type: {'количественный' if scaling_type == 'QUANTITATIVE' 
 
 
 def main():
-    with open('/tmp/components_merged.json') as f:
-        comps = json.load(f)
-    
-    # v2.12 имеет 255 компонентов — перечитаем
-    import os
+    # v2.12 имеет 255 компонентов — читаем напрямую
     t_repo = Path("/home/z/my-project/repos/T")
     with open(t_repo / 'archive/v2.12/archive.json') as f:
         arch = json.load(f)
     records = arch.get('registries', {}).get('reg_components', {}).get('records', [])
+    comps = records  # псевдоним
     
     print(f"Миграция {len(records)} изделий → реальные_данные/изделия/")
     
