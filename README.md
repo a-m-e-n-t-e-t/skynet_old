@@ -3,6 +3,7 @@
 > **Репозиторий структурированной иерархии знаний о вселенной «Терминатор»**
 > Версия промпта: 4.0
 > Дата инициализации: 2026-10-28
+> Последнее обновление: 2026-10-28 (PAT обновлён, T и data.zip доступны)
 > Принципы: промпт-как-код, самодиагностика, адаптивные стратегии, прогноз-верификация, прозрачность.
 
 ## Состояние инициализации
@@ -11,8 +12,8 @@
 |---|---|
 | PAT (github_pat) | ✅ в /home/z/my-project/.secrets/github_pat (mode 600) |
 | Репозиторий `skynet` | ✅ клонирован, ветка `main` |
-| Исходник `T` (1.3 ГБ, 162 модели, 106 компонентов) | ❌ НЕДОСТУПЕН — нет URL, нет zip в upload/ |
-| `data.zip` (43 HTML) | ❌ НЕ ЗАГРУЖЕН пользователем |
+| Исходник `T` (1.3 ГБ, 162 модели, 106 компонентов) | ✅ клонирован в `/home/z/my-project/repos/T` (новый PAT от 2026-10-28) |
+| `data.zip` (43 HTML) | ✅ распакован в `/home/z/my-project/upload/data_extracted/` |
 | Структура каталогов (§10) | ✅ инициализирована |
 | Принципы (P001–P013) | ✅ см. требования к ии/_принципы.md |
 | YAML-схемы (§12) | ✅ см. требования к ии/_схемы_файлов.md |
@@ -37,20 +38,21 @@
 ```yaml
 ready_check:
   PAT: true            # /home/z/my-project/.secrets/github_pat
-  T: false             # /home/z/my-project/repos/T — НЕДОСТУПЕН (нет URL)
+  T: true              # /home/z/my-project/repos/T (1.3 ГБ, 2096 файлов)
   skynet: true         # /home/z/my-project/repos/skynet
-  data.zip: false      # /home/z/my-project/upload/data_extracted — НЕ ЗАГРУЖЕН
+  data.zip: true       # /home/z/my-project/upload/data_extracted/ (43 HTML)
   .gitignore: true     # .secrets/, .cache/, *.env, token*
   pipeline.py: true    # /home/z/my-project/repos/skynet/scripts/pipeline.py
 ```
 
-**Блокеры для Этапов 1–8 миграции:** `T` (источник данных), `data.zip` (43 HTML концепции).
+**Готовность к миграции:** ✅ ВСЕ компоненты доступны. Можно запускать `pipeline.py --resume-from-phase=1` (Этап 1 извлечения фантастических моделей).
 
-## Дальнейшие шаги (для пользователя)
+## Дальнейшие шаги
 
-1. Загрузить архив `T` (zip, ~1.3 ГБ) в `/home/z/my-project/upload/` — он будет распакован в `/home/z/my-project/repos/T`.
-2. Загрузить `data.zip` (43 HTML) в `/home/z/my-project/upload/`.
-3. Перезапустить `pipeline.py --resume-from-phase=1` (Этап 1 извлечения фантастических моделей).
+1. ✅ PAT обновлён (2026-10-28, 93 символа, mode 600).
+2. ✅ `T` клонирован (1.3 ГБ, 2096 файлов) — источник данных для миграции.
+3. ✅ `data.zip` распакован (43 HTML концепции Скайнет).
+4. ➡️ Запустить `pipeline.py --resume-from-phase=1` для Этапа 1 (извлечение фантастических моделей).
 
 См. подробнее: `результаты/_отчёт_по_этапам.md`, `результаты/_требуют_верификации.md`.
 
