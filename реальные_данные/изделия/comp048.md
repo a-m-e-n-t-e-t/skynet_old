@@ -13,8 +13,12 @@ scaling_type: количественный
 статус: извлечено
 статус_реальности: canon_with_real_analogue
 ии_перепроектирован:
-  статус: false
-  верификация: []
+  статус: true
+  верификация:
+    - источник: T/principles/current/principles.md
+      дата: 2026-10-22
+      что_подтверждает: "Alice v10.1 — degradation.upgrade_recommendations для comp048: Aluminum-graphene батарея (PMC 2017, cited 450+ раз) для high-cycle боевой нагрузки"
+  ии_файл: работа_ии/технологии/aluminum_graphene_battery__ии.md
 основные:
   масса_kg: {min: null, max: null, nominal: 0.4}
   габариты_mm: "Ø30×60mm"

@@ -13,8 +13,12 @@ scaling_type: качественный
 статус: извлечено
 статус_реальности: canon_with_real_analogue
 ии_перепроектирован:
-  статус: false
-  верификация: []
+  статус: true
+  верификация:
+    - источник: T/principles/current/principles.md
+      дата: 2026-10-24
+      что_подтверждает: "Alice formula applied (iteration 513): SiGe thermoelectric, solid-state, scales with model mass × 10%, GPHS-RTG heritage Ø420×1140mm"
+  ии_файл: работа_ии/изделия/nextgen_rtg__ии.md
 основные:
   масса_kg: {min: null, max: null, nominal: None}
   габариты_mm: "Ø420×1140mm (GPHS-RTG heritage)"

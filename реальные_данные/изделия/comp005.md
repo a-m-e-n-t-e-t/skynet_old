@@ -13,8 +13,12 @@ scaling_type: количественный
 статус: извлечено
 статус_реальности: real
 ии_перепроектирован:
-  статус: false
-  верификация: []
+  статус: true
+  верификация:
+    - источник: T/principles/current/principles.md
+      дата: 2026-10-22
+      что_подтверждает: "Alice v10.1 HTML 1-10.html — multi-layer armor block (Ti-MMC outer + B4C middle + UHMWPE inner), layered_design"
+  ии_файл: работа_ии/изделия/layered_armor_block__ии.md
 основные:
   масса_kg: {min: null, max: null, nominal: 27.5}
   габариты_mm: "3-layer (Ti-MMC 8-10mm + WC-Co 5-8mm + CP-Ti 6-10mm) + W-Ni-Fe экран"

@@ -13,8 +13,12 @@ scaling_type: количественный
 статус: извлечено
 статус_реальности: canon_with_real_analogue
 ии_перепроектирован:
-  статус: false
-  верификация: []
+  статус: true
+  верификация:
+    - источник: T/principles/current/principles.md
+      дата: 2026-10-22
+      что_подтверждает: "Alice v10.1 HTML 1-10.html — v3 upgraded ASRG Stirling (MarM-247 hot head, SiC heater, SiC mono piston, Nikasil cylinder, porous SiC gas bearing, Inconel 625 flexures, He gas, DLC/Nikasil/CrN coatings)"
+  ии_файл: работа_ии/изделия/stirling_v3__ии.md
 основные:
   масса_kg: {min: null, max: null, nominal: 1.5}
   габариты_mm: "ASRG v3: MarM-247 hot head (850°C) + SiC ceramic heater (950°C) + SiC monocrystalline piston + Nikasil cylinder + porous SiC gas bearing + Inconel 625 flexures + He working gas"
