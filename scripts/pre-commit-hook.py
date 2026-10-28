@@ -53,14 +53,16 @@ def check_mass_fractions_sum():
 
 
 def check_no_varies_per():
-    """5. Запрет 'varies per *'."""
+    """5. Запрет 'varies per *' — только в данных, не в диалоге/промпте."""
     issues = []
     for md in REPO.rglob("*.md"):
-        if ".git" in str(md) or ".cache" in str(md):
+        rel = str(md.relative_to(REPO))
+        # Исключить: .git, .cache, диалог (там могут быть цитаты промпта)
+        if ".git" in rel or ".cache" in rel or rel.startswith("диалог/"):
             continue
         content = md.read_text(encoding="utf-8", errors="ignore")
         if "varies per" in content.lower():
-            issues.append(str(md.relative_to(REPO)))
+            issues.append(rel)
     if issues:
         return False, f"Найдено 'varies per' в: {issues[:5]}"
     return True, "OK"
